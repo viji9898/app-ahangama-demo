@@ -1,0 +1,262 @@
+.sign-in-page {
+  min-height: 100svh;
+  background: #f8f5ee;
+  color: var(--navy);
+}
+
+.sign-in-header {
+  padding: 0 clamp(1.5rem, 6vw, 6rem);
+}
+
+.sign-in-nav {
+  width: min(100%, 90rem);
+  height: 6.5rem;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid var(--line);
+}
+
+.sign-in-layout {
+  width: min(calc(100% - 3rem), 76rem);
+  min-height: calc(100svh - 6.5rem);
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: minmax(0, 0.8fr) minmax(25rem, 1.2fr);
+  gap: clamp(3rem, 9vw, 9rem);
+  align-items: center;
+  padding: 4rem 0 6rem;
+}
+
+.sign-in-context h2 {
+  margin: 0;
+  font-family: var(--serif);
+  font-size: clamp(2.8rem, 5vw, 4.6rem);
+  font-weight: 400;
+  letter-spacing: -0.04em;
+  line-height: 1.02;
+}
+
+.sign-in-context > p:not(.eyebrow) {
+  margin: 1.6rem 0 0;
+  color: var(--slate);
+  line-height: 1.8;
+}
+
+.sign-in-assurance {
+  display: grid;
+  gap: 0.45rem;
+  margin-top: 2.5rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--line);
+  font-size: 0.8rem;
+}
+
+.sign-in-assurance span {
+  color: var(--slate);
+  line-height: 1.6;
+}
+
+.sign-in-card {
+  min-height: 34rem;
+  padding: clamp(2rem, 5vw, 4.5rem);
+  border: 1px solid rgba(143, 108, 52, 0.35);
+  background: #fff;
+  box-shadow: 0 2rem 5rem rgba(19, 35, 47, 0.09);
+}
+
+.sign-in-step {
+  margin: 0 0 1.4rem;
+  color: var(--gold-dark);
+  font-size: 0.65rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.sign-in-card h1 {
+  margin: 0;
+  outline: none;
+  font-size: clamp(2.7rem, 5vw, 4.5rem);
+  line-height: 1;
+}
+
+.sign-in-description {
+  margin: 1.4rem 0 0;
+  color: var(--slate);
+  line-height: 1.7;
+}
+
+.sign-in-description strong {
+  color: var(--navy);
+  font-weight: 500;
+  overflow-wrap: anywhere;
+}
+
+.sign-in-card form {
+  display: grid;
+  margin-top: 2.5rem;
+}
+
+.sign-in-card label {
+  margin-bottom: 0.6rem;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.sign-in-card input {
+  width: 100%;
+  min-height: 3.7rem;
+  padding: 0.8rem 1rem;
+  border: 1px solid var(--line);
+  border-radius: 0;
+  background: #fdfcf9;
+  color: var(--navy);
+  font-family: var(--sans);
+  font-size: 1rem;
+}
+
+.sign-in-card input:focus {
+  border-color: var(--gold-dark);
+  outline: 2px solid rgba(184, 150, 91, 0.25);
+  outline-offset: 1px;
+}
+
+.sign-in-card input[aria-invalid='true'] {
+  border-color: #a33a32;
+}
+
+.sign-in-card .code-input {
+  font-size: 1.5rem;
+  font-weight: 700;
+  letter-spacing: 0.4em;
+  text-align: center;
+}
+
+.field-help,
+.form-error,
+.form-notice {
+  margin: 0.65rem 0 0;
+  font-size: 0.75rem;
+  line-height: 1.5;
+}
+
+.field-help {
+  color: var(--slate);
+}
+
+.form-error {
+  color: #8d2f29;
+}
+
+.form-notice {
+  color: #39704b;
+}
+
+.sign-in-card form > button,
+.sign-in-success > a {
+  display: inline-flex;
+  min-height: 3.4rem;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  margin-top: 1.5rem;
+  padding: 0.8rem 1.2rem;
+  border: 0;
+  background: var(--navy);
+  color: #fff;
+  cursor: pointer;
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.11em;
+  text-decoration: none;
+  text-transform: uppercase;
+}
+
+.sign-in-card form > button:disabled {
+  cursor: wait;
+  opacity: 0.65;
+}
+
+.sign-in-card form > button svg,
+.sign-in-success > a svg {
+  width: 1rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 1.5;
+}
+
+.code-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.5rem;
+  margin-top: 1.5rem;
+}
+
+.code-actions button {
+  padding: 0;
+  border: 0;
+  border-bottom: 1px solid var(--gold);
+  background: transparent;
+  color: var(--navy);
+  cursor: pointer;
+  font-size: 0.68rem;
+  font-weight: 700;
+}
+
+.sign-in-success > span {
+  display: grid;
+  width: 3rem;
+  height: 3rem;
+  margin-bottom: 1.5rem;
+  place-items: center;
+  border: 1px solid var(--gold);
+  border-radius: 50%;
+  color: var(--gold-dark);
+}
+
+.sign-in-success > a {
+  width: 100%;
+}
+
+@media (max-width: 800px) {
+  .sign-in-nav {
+    height: 5.5rem;
+  }
+
+  .sign-in-layout {
+    min-height: calc(100svh - 5.5rem);
+    grid-template-columns: 1fr;
+    gap: 3rem;
+    padding-block: 3.5rem;
+  }
+
+  .sign-in-context {
+    max-width: 38rem;
+  }
+}
+
+@media (max-width: 520px) {
+  .sign-in-nav .brand > span:last-child {
+    display: none;
+  }
+
+  .sign-in-card {
+    min-height: 0;
+    padding: 2rem 1.35rem;
+  }
+
+  .sign-in-card h1 {
+    font-size: clamp(2.5rem, 12vw, 3.5rem);
+  }
+
+  .code-actions {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+}
