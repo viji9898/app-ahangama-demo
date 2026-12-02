@@ -1,0 +1,118 @@
+[build]
+  command = "npm run build"
+  publish = "dist"
+
+[functions]
+  directory = "netlify/functions"
+
+[[redirects]]
+  from = "/api/auth/request-code"
+  to = "/.netlify/functions/auth-request-code"
+  status = 200
+
+[[redirects]]
+  from = "/api/auth/verify-code"
+  to = "/.netlify/functions/auth-verify-code"
+  status = 200
+
+[[redirects]]
+  from = "/api/auth/session"
+  to = "/.netlify/functions/auth-session"
+  status = 200
+
+[[redirects]]
+  from = "/api/auth/sign-out"
+  to = "/.netlify/functions/auth-sign-out"
+  status = 200
+
+[[redirects]]
+  from = "/api/applications"
+  to = "/.netlify/functions/applications"
+  status = 200
+
+[[redirects]]
+  from = "/api/applications/:id/child"
+  to = "/.netlify/functions/application-child?id=:id"
+  status = 200
+
+[[redirects]]
+  from = "/api/applications/:id/guardian"
+  to = "/.netlify/functions/application-guardian?id=:id"
+  status = 200
+
+[[redirects]]
+  from = "/api/applications/:id/stream"
+  to = "/.netlify/functions/application-stream?id=:id"
+  status = 200
+
+[[redirects]]
+  from = "/api/applications/:id/documents"
+  to = "/.netlify/functions/application-documents?id=:id"
+  status = 200
+
+[[redirects]]
+  from = "/api/applications/:id/review"
+  to = "/.netlify/functions/application-review?id=:id"
+  status = 200
+
+[[redirects]]
+  from = "/api/applications/:id/submission"
+  to = "/.netlify/functions/application-submission?id=:id"
+  status = 200
+
+[[redirects]]
+  from = "/api/admin/auth/config"
+  to = "/.netlify/functions/admin-auth-config"
+  status = 200
+
+[[redirects]]
+  from = "/api/admin/auth/google"
+  to = "/.netlify/functions/admin-auth-google"
+  status = 200
+
+[[redirects]]
+  from = "/api/admin/auth/totp"
+  to = "/.netlify/functions/admin-auth-totp"
+  status = 200
+
+[[redirects]]
+  from = "/api/admin/auth/session"
+  to = "/.netlify/functions/admin-auth-session"
+  status = 200
+
+[[redirects]]
+  from = "/api/admin/auth/sign-out"
+  to = "/.netlify/functions/admin-auth-sign-out"
+  status = 200
+
+[[redirects]]
+  from = "/api/admin/applications"
+  to = "/.netlify/functions/admin-applications"
+  status = 200
+
+[[redirects]]
+  from = "/api/admin/applications/:id"
+  to = "/.netlify/functions/admin-application?id=:id"
+  status = 200
+
+[[redirects]]
+  from = "/api/admin/users"
+  to = "/.netlify/functions/admin-users"
+  status = 200
+
+[[redirects]]
+  from = "/api/admin/users/:id"
+  to = "/.netlify/functions/admin-user?id=:id"
+  status = 200
+
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200
+
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Content-Type-Options = "nosniff"
+    Referrer-Policy = "no-referrer"
+    X-Frame-Options = "DENY"
