@@ -22,6 +22,8 @@ const ENTRIES = [
   { label: "Route 3", slug: "continue-route-3", file: "QR-Continue-Route-3", section: "continue_route_3", codeId: "qr_continue_route_3", destination: "https://ahangama.com/guide", planned: "/guide/continue-route-3", status: "provisional", group: "Five Ways to Continue Your Sri Lankan Story", provisionalNote: "PROVISIONAL – DESTINATION TO BE UPDATED" },
   { label: "Route 4", slug: "continue-route-4", file: "QR-Continue-Route-4", section: "continue_route_4", codeId: "qr_continue_route_4", destination: "https://ahangama.com/guide", planned: "/guide/continue-route-4", status: "provisional", group: "Five Ways to Continue Your Sri Lankan Story", provisionalNote: "PROVISIONAL – DESTINATION TO BE UPDATED" },
   { label: "Route 5", slug: "continue-route-5", file: "QR-Continue-Route-5", section: "continue_route_5", codeId: "qr_continue_route_5", destination: "https://ahangama.com/guide", planned: "/guide/continue-route-5", status: "provisional", group: "Five Ways to Continue Your Sri Lankan Story", provisionalNote: "PROVISIONAL – DESTINATION TO BE UPDATED" },
+  { label: "Google Maps Location", slug: "google-maps-location", file: "QR-Google-Maps-Location", section: "google_maps_location", codeId: "qr_google_maps_location", destination: "https://maps.app.goo.gl/Q2EBWkeL7B2VQGS26", planned: "https://maps.app.goo.gl/Q2EBWkeL7B2VQGS26", status: "confirmed", group: "Essentials", provisionalNote: "" },
+  { label: "Ahangama Guide Main Page", slug: "guide-main-page", file: "QR-Guide-Main-Page", section: "guide_main_page", codeId: "qr_guide_main_page", destination: "https://ahangama.com/guide", planned: "https://ahangama.com/guide", status: "confirmed", group: "Essentials", provisionalNote: "" },
 ];
 
 const resolveDestination = (d) => d.startsWith("http") ? d : `${BASE_URL}${d}`;
@@ -39,7 +41,7 @@ const doc = new jsPDF({ orientation: "landscape", unit: "mm", format: "a4", comp
 const PAGE_W=297, PAGE_H=210, MARGIN=12, COLS=3, ROWS=4, PER_PAGE=12, GRID_TOP=26, ROW_H=45, COL_W=(PAGE_W-MARGIN*2)/COLS, QR_SIZE=26, TEXT_X_OFFSET=31, TEXT_W=COL_W-TEXT_X_OFFSET-4;
 const qrDataUrls = await Promise.all(ENTRIES.map(e => QRCode.toDataURL(`${BASE_URL}/go/${e.slug}`, { errorCorrectionLevel:"H", margin:4, width:480, color:{dark:"#000000",light:"#ffffff"} })));
 function fitTextLine(text,maxWidth){ if(doc.getTextWidth(text)<=maxWidth) return text; let t=text; while(t.length>1 && doc.getTextWidth(t+"…")>maxWidth) t=t.slice(0,-1); return t+"…"; }
-function drawPageHeader(){ doc.setFillColor(31,42,36); doc.rect(0,0,PAGE_W,20,"F"); doc.setTextColor(255,255,255); doc.setFontSize(12.5); doc.setFont("helvetica","bold"); doc.text("Ahangama.com — Current Physical Guide QR Codes (10)", MARGIN, 9); doc.setFontSize(7); doc.setFont("helvetica","normal"); doc.text("Campaign: ahangama_guide_2026_27  ·  Event: qr_scan  ·  Source: physical_guide  ·  Medium: qr", MARGIN, 15); }
+function drawPageHeader(){ doc.setFillColor(31,42,36); doc.rect(0,0,PAGE_W,20,"F"); doc.setTextColor(255,255,255); doc.setFontSize(12.5); doc.setFont("helvetica","bold"); doc.text("Ahangama.com — Current Physical Guide QR Codes (12)", MARGIN, 9); doc.setFontSize(7); doc.setFont("helvetica","normal"); doc.text("Campaign: ahangama_guide_2026_27  ·  Event: qr_scan  ·  Source: physical_guide  ·  Medium: qr", MARGIN, 15); }
 ENTRIES.forEach((entry,idx)=>{
   if (idx % PER_PAGE === 0) { if (idx>0) doc.addPage(); drawPageHeader(); }
   const pos=idx%PER_PAGE; const row=Math.floor(pos/COLS); const col=pos%COLS;

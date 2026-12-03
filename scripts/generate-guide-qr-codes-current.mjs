@@ -1,5 +1,5 @@
 import QRCode from "qrcode";
-import { writeFileSync, mkdirSync } from "fs";
+import { writeFileSync, mkdirSync, existsSync } from "fs";
 import { join, dirname } from "path";
 import { fileURLToPath } from "url";
 const __dirname = dirname(fileURLToPath(import.meta.url));
@@ -18,12 +18,18 @@ const ENTRIES = [
   { slug: "continue-route-3", file: "QR-Continue-Route-3" },
   { slug: "continue-route-4", file: "QR-Continue-Route-4" },
   { slug: "continue-route-5", file: "QR-Continue-Route-5" },
+  { slug: "google-maps-location", file: "QR-Google-Maps-Location" },
+  { slug: "guide-main-page", file: "QR-Guide-Main-Page" },
 ];
 const SVG_OPTIONS = { type: "svg", errorCorrectionLevel: "H", margin: 4, color: { dark: "#000000", light: "#ffffff" }, width: 1200 };
 const PNG_OPTIONS = { type: "png", errorCorrectionLevel: "H", margin: 4, color: { dark: "#000000", light: "#ffffff" }, width: 1200 };
 let i=0;
 for (const e of ENTRIES) {
   i++;
+  if (existsSync(join(OUT_DIR, e.file + ".svg")) && existsSync(join(OUT_DIR, e.file + ".png"))) {
+    console.log(i, e.file, "— existing artwork left unchanged");
+    continue;
+  }
   const url = `${BASE_URL}/go/${e.slug}`;
   const svg = await QRCode.toString(url, SVG_OPTIONS);
   writeFileSync(join(OUT_DIR, e.file + ".svg"), svg, "utf8");

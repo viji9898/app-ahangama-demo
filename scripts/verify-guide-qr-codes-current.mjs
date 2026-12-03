@@ -16,10 +16,13 @@ const entries = [
   "QR-Continue-Route-3",
   "QR-Continue-Route-4",
   "QR-Continue-Route-5",
+  "QR-Google-Maps-Location",
+  "QR-Guide-Main-Page",
 ];
 const slugs = [
   "spice-trails-booking","sawan-petals-instagram","villa-alba-founder-story","spa-therapy-instagram","transport-google-form",
-  "continue-route-1","continue-route-2","continue-route-3","continue-route-4","continue-route-5"
+  "continue-route-1","continue-route-2","continue-route-3","continue-route-4","continue-route-5",
+  "google-maps-location","guide-main-page"
 ];
 let passed=0; const failures=[];
 for (let i=0;i<entries.length;i++){
